@@ -35,6 +35,10 @@ on:
         description: '目标顶层下二级分类目录名(可选)'
         required: false
         default: ''
+      mid_fid:
+        description: '139 中转目录 fileId(>0 时改为 open-api 直读该目录内 PDF 渲染, 不走 WebDAV/136 源)'
+        required: false
+        default: ''
 
 env:
   DATA_REPO: w8848/code-webp-data
@@ -86,7 +90,8 @@ jobs:
             --book-conc "${{ github.event.inputs.book_conc }}" \
             --upl-conc "${{ github.event.inputs.upl_conc }}" \
             --list-file "${{ github.event.inputs.list_file }}" \
-            --cat-name "${{ github.event.inputs.cat_name }}"
+            --cat-name "${{ github.event.inputs.cat_name }}" \
+            --mid-fid "${{ github.event.inputs.mid_fid }}"
 
       - name: Upload ledger
         if: always()
